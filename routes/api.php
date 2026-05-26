@@ -109,3 +109,9 @@ Route::post('/pembayaran', [OrderController::class, 'createOrder']);
 
 // Jalur 2: Untuk menyalakan radar Pusher mencari driver setelah pembayaran dikonfirmasi sukses
 Route::post('/order/request', [OrderController::class, 'cariDriverRealtime']);
+
+// Endpoint untuk membuat order GoSend baru
+Route::post('/gosend/order', [OrderController::class, 'createGoSend']);
+
+// Endpoint untuk menampilkan riwayat belanja berdasarkan ID User
+Route::get('/user/{userId}/history', [OrderController::class, 'getHistory']);
