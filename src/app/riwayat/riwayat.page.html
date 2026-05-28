@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success"> <ion-title>Riwayat Tarikan</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar color="light">
+    <ion-segment [(ngModel)]="statusFilter" color="success">
+      <ion-segment-button value="perjalanan">
+        <ion-icon name="map-outline"></ion-icon>
+        <ion-label>Perjalanan</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pembayaran">
+        <ion-icon name="wallet-outline"></ion-icon>
+        <ion-label>Pendapatan</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div *ngIf="statusFilter === 'perjalanan'">
+    <h5 class="ion-padding-start text-subtitle">Daftar Tarikan Penumpang</h5>
+    
+    <ion-list lines="inset">
+      <ion-item>
+        <ion-icon name="people-outline" slot="start" color="secondary"></ion-icon>
+        <ion-label>
+          <h2>Klari ➔ Kertabumi</h2>
+          <p>Pelanggan: Budi | 16 Mei 2026</p>
+        </ion-label>
+        <ion-badge color="success" slot="end">Selesai</ion-badge>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <div *ngIf="statusFilter === 'pembayaran'">
+    <h5 class="ion-padding-start text-subtitle">Pendapatan Masuk Dompet Driver</h5>
+    
+    <ion-list lines="inset">
+      <ion-item>
+        <ion-icon name="trending-up-outline" slot="start" color="success"></ion-icon>
+        <ion-label>
+          <h2>Bagi Hasil Order #OJK-992</h2>
+          <p>Masuk ke Dompet Utama Mitra</p>
+        </ion-label>
+        <ion-note slot="end" color="success" class="price-note">+Rp 20.000</ion-note>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

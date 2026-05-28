@@ -1,11 +1,38 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { ViewWillEnter, ViewDidEnter, ViewWillLeave, ViewDidLeave } from '@ionic/angular';
+import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone'; // 1. Import komponen standalone Ionic
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
-  standalone: false,
+  standalone: true, // Jika komponen ini standalone
+  imports: [IonApp, IonRouterOutlet], // 2. Daftarkan di sini agar tag <ion-app> dikenali
 })
-export class AppComponent {
+export class AppComponent implements OnInit, OnDestroy, ViewWillEnter, ViewDidEnter, ViewWillLeave, ViewDidLeave {
   constructor() {}
+
+  ngOnInit() {
+    console.log('AppComponent ngOnInit');
+  }
+
+  ionViewWillEnter() {
+    console.log('AppComponent ionViewWillEnter');
+  }
+
+  ionViewDidEnter() {
+    console.log('AppComponent ionViewDidEnter');
+  }
+
+  ionViewWillLeave() {
+    console.log('AppComponent ionViewWillLeave');
+  }
+
+  ionViewDidLeave() {
+    console.log('AppComponent ionViewDidLeave');
+  }
+
+  ngOnDestroy() {
+    console.log('AppComponent ngOnDestroy');
+  }
 }

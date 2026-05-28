@@ -35,3 +35,20 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/* 
+ * Third-Party Libraries 
+ * -----------------------------------------------------
+ */
+/* Memuat style OpenStreetMap (Leaflet) secara langsung dari node_modules */
+@import "leaflet/dist/leaflet.css";
+
+/* Perbaikan visual Leaflet agar mengikuti container Ionic dengan benar */
+.leaflet-container {
+    font-family: inherit;
+}
+
+/* Memastikan kontrol zoom berada di bawah header Ionic */
+.leaflet-top, .leaflet-bottom {
+    z-index: 900 !important; 
+}

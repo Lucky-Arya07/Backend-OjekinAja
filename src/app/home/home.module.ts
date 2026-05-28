@@ -1,19 +1,20 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
-import { HomePage } from './home.page';
+import { IonicModule } from '@ionic/angular';
 
-import { HomePageRoutingModule } from './home-routing.module';
-
+// ✅ Mengimpor HomeDriverPageRoutingModule (SINKRON 100%)
+import { HomeDriverPageRoutingModule } from './home-routing.module';
+import { HomeDriverPage } from './home.page';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    HomePageRoutingModule
+    HomeDriverPageRoutingModule, // ✅ Terdaftar di sini
+    HomeDriverPage               // ✅ Terdaftar di sini karena Standalone Component
   ],
-  declarations: [HomePage]
+  declarations: []               // ⚠️ Wajib kosong
 })
-export class HomePageModule {}
+export class HomeDriverPageModule {}

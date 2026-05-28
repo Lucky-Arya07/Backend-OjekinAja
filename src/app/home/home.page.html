@@ -1,20 +1,61 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header class="ion-no-border">
+  <ion-toolbar color="success"> <!-- Warna hijau khas Mitra Driver -->
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    
+    <ion-title>Beranda Driver</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="goToProfile()">
+        <ion-icon slot="icon-only" name="person-circle"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <!-- Info Driver & Dompet -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+    <div>
+      <h2>Halo, {{ namaDriver }} 🕶️</h2>
+      <p style="color: #666; margin-top: -5px;">Status: 
+        <span [style.color]="isOnline ? 'green' : 'red'" style="font-weight: bold;">
+          {{ isOnline ? 'Mencari Orderan...' : 'Offline' }}
+        </span>
+      </p>
+    </div>
+    
+    <!-- Switch On/Off Kerja -->
+    <div style="text-align: center;">
+      <ion-toggle [checked]="isOnline" (ionChange)="toggleStatus()" color="success"></ion-toggle>
+      <p style="margin: 0; font-size: 11px; color: #888;">{{ isOnline ? 'ON' : 'OFF' }}</p>
+    </div>
+  </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <!-- Kartu Pendapatan Dompet -->
+  <ion-card color="light" style="margin: 20px 0; border-left: 5px solid var(--ion-color-success);">
+    <ion-card-content>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <p style="margin: 0; font-size: 12px; color: #666;">Pendapatan Hari Ini</p>
+          <h2 style="margin: 5px 0 0 0; font-weight: bold; color: #000;">Rp {{ saldo | number:'1.0-0' }}</h2>
+        </div>
+        <ion-icon name="wallet" style="font-size: 32px;" color="success"></ion-icon>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Panel Orderan Masuk -->
+  <div *ngIf="isOnline" style="text-align: center; padding: 40px 20px; border: 2px dashed #00aa5b; border-radius: 10px; margin-top: 20px;">
+    <ion-spinner name="pulse" color="success" style="transform: scale(1.5);"></ion-spinner>
+    <h4 style="margin-top: 20px; color: #555;">Menunggu pesanan masuk...</h4>
+    <p style="font-size: 13px; color: #999;">Tetap buka halaman ini dan pastikan GPS Anda aktif mendeteksi lokasi.</p>
+  </div>
+
+  <div *ngIf="!isOnline" style="text-align: center; padding: 40px 20px; background-color: #f9f9f9; border-radius: 10px; margin-top: 20px;">
+    <ion-icon name="moon" style="font-size: 48px; color: #aaa;"></ion-icon>
+    <h4 style="margin-top: 10px; color: #777;">Anda sedang beristirahat</h4>
+    <p style="font-size: 13px; color: #999;">Aktifkan tombol toggle di atas untuk mulai menerima pekerjaan.</p>
   </div>
 </ion-content>
