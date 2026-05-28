@@ -3,7 +3,13 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  
+  // 🌟 TAMBAHKAN CLIENT KEY MIDTRANS KAMU DI SINI (Aman untuk Frontend)
+  midtransClientKey: 'Mid-client-KuvrUbo96qxTjM5r',
+  
+  // 🌟 URL SERVER BACKEND KAMU (Sesuaikan portnya dengan backend Node.js/Laravel kamu)
+  apiUrl: 'http://localhost:8101/api' 
 };
 
 /*

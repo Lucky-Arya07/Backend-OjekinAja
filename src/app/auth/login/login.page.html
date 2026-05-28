@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Login Pelanggan</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div id="container" style="max-width: 500px; margin: 40px auto 0 auto; padding: 0 16px;">
+   
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="people-outline"></ion-icon> Sign In Pelanggan
+        </ion-card-title>
+        <ion-card-subtitle>Login untuk memesan layanan</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-input 
+          name="email"
+          [(ngModel)]="email" 
+          type="email" 
+          label="Email Pelanggan" 
+          label-placement="floating" 
+          fill="outline" 
+          placeholder="contoh@mail.com">
+        </ion-input>
+
+        <br />
+
+        <ion-input 
+          name="password"
+          [(ngModel)]="password" 
+          type="password" 
+          label="Password" 
+          label-placement="floating" 
+          fill="outline" 
+          placeholder="Masukkan password">
+        </ion-input>
+
+        <br />
+
+        <ion-button (click)="goLogin()" shape="round" expand="block" color="primary">
+          <ion-icon slot="start" name="log-in-outline"></ion-icon>
+          Login Sebagai Pelanggan
+        </ion-button>
+
+        <ion-button (click)="goRegister()" shape="round" expand="block" fill="clear" color="medium">
+          <ion-icon name="person-add-outline" slot="start"></ion-icon> Daftar Akun Pelanggan
+        </ion-button> 
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

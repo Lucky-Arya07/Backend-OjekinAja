@@ -1,0 +1,21 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>GoRide - Ojek Motor</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div id="mapRideId" style="height: 50vh; width: 100%;"></div>
+
+  <div class="ion-padding">
+    <h3>Perjalanan Cepat & Aman</h3>
+    <p style="color: var(--ion-color-medium);">Hindari kemacetan jalanan dengan driver GoRide andalan kami.</p>
+    
+    <ion-button expand="block" color="success" shape="round" style="margin-top: 20px; font-weight: 600;" (click)="payWithMidtrans()">
+      PESAN & BAYAR MOTOR (RP 15.000)
+    </ion-button>
+  </div>
+</ion-content>

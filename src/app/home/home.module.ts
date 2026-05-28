@@ -12,8 +12,9 @@ import { HomePageRoutingModule } from './home-routing.module';
     CommonModule,
     FormsModule,
     IonicModule,
-    HomePageRoutingModule
+    HomePageRoutingModule,
+    HomePage // <--- PINDAHKAN KE SINI
   ],
-  declarations: [HomePage]
+  declarations: [] // <--- KOSONGKAN INI (Hapus HomePage dari sini)
 })
 export class HomePageModule {}

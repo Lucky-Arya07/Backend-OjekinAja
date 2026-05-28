@@ -1,27 +1,65 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.top-blue-container {
+  background-color: #0081a0; // Biru Gojek
+  padding: 16px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.gopay-bar {
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+.gopay-info {
+  .brand { font-weight: bold; color: #0081a0; margin-right: 8px; }
+  .amount { font-weight: 600; color: #333; }
 }
 
-#container a {
-  text-decoration: none;
+.top-menu {
+  display: flex;
+  gap: 15px;
+  
+  .menu-btn {
+    text-align: center;
+    .circle-icon {
+      background: #f0f0f0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin: 0 auto;
+    }
+    p { margin: 4px 0 0; font-size: 10px; color: #555; }
+  }
+}
+
+// Styling Ikon Bawah
+.icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: white;
+}
+
+.bg-green { background-color: #00aa5b; }
+.bg-blue  { background-color: #00aade; }
+.bg-pink  { background-color: #ff00bf; }
+
+ion-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #444;
 }

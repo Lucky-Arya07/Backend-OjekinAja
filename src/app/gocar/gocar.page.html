@@ -1,0 +1,21 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>GoCar - Ojek Mobil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div id="mapCarId" style="height: 50vh; width: 100%;"></div>
+
+  <div class="ion-padding">
+    <h3>Perjalanan Nyaman & Lega</h3>
+    <p style="color: var(--ion-color-medium);">Nikmati perjalanan bebas panas dan hujan bersama mitra driver mobil andalan kami.</p>
+    
+    <ion-button expand="block" color="primary" shape="round" style="margin-top: 20px; font-weight: 600;" (click)="payWithMidtrans()">
+      PESAN & CAR MOBIL (RP 30.000)
+    </ion-button>
+  </div>
+</ion-content>

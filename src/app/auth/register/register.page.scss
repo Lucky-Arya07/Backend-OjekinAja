@@ -1,0 +1,109 @@
+// Tambahan style untuk penempatan upload foto profil agar presisi di tengah
+.profile-upload-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+
+  .profile-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    border: 2px dashed #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .placeholder {
+      text-align: center;
+      color: #777;
+      ion-icon {
+        font-size: 28px;
+      }
+      p {
+        margin: 4px 0 0;
+        font-size: 11px;
+      }
+    }
+  }
+
+  .upload-hint {
+    font-size: 12px;
+    color: #999;
+    margin-top: 8px;
+  }
+}
+
+// Style bawaanmu yang lain tetap dipertahankan di bawah sini...
+.welcome-text {
+  text-align: center;
+  margin: 20px 0 30px;
+  h2 { font-weight: bold; color: #333; }
+  p { color: #666; font-size: 14px; }
+}
+
+.card-select {
+  margin: 0 0 15px 0;
+  border-radius: 15px;
+  cursor: pointer;
+  
+  .flex-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .icon-circle {
+    background: #f4f4f4;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .info {
+    h3 { margin: 0; font-weight: bold; color: #333; font-size: 18px; }
+    p { margin: 2px 0 0; font-size: 12px; color: #777; }
+  }
+}
+
+.user-border { border-left: 6px solid #00aade; }
+.driver-border { border-left: 6px solid #00aa5b; }
+
+.input-group {
+  margin-bottom: 15px;
+  ion-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+    font-size: 14px;
+  }
+}
+
+.custom-input {
+  background: #f8f8f8;
+  border-radius: 12px;
+  --background: transparent;
+  border: 1px solid #eee;
+}
+
+.main-btn {
+  height: 50px;
+  font-weight: bold;
+  margin-top: 20px;
+}

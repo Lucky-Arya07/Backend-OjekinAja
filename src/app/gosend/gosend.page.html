@@ -1,0 +1,50 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>GoSend - Kirim Barang</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div id="mapSendId" style="height: 40vh; width: 100%;"></div>
+
+  <div class="ion-padding">
+    <h3>Kirim Paket Kilat</h3>
+    <p style="color: var(--ion-color-medium); margin-bottom: 20px;">
+      Layanan pengantaran dokumen dan barang cepat sampai dalam hitungan jam.
+    </p>
+    
+    <ion-list lines="inset" style="border-radius: 10px; background: transparent;">
+      <ion-item>
+        <ion-input label="📍 Alamat Pengirim" [readonly]="true" [(ngModel)]="alamatTeksJemput"></ion-input>
+      </ion-item>
+      
+      <ion-item>
+        <ion-input label="🏁 Alamat Penerima" placeholder="Masukkan alamat lengkap tujuan" [(ngModel)]="alamatTeksAntar"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="👤 Nama Penerima" placeholder="Nama lengkap penerima" [(ngModel)]="recipientName"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="📞 No. HP Penerima" type="tel" placeholder="08xxxxxxxxxx" [(ngModel)]="recipientPhone"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="📦 Jenis Paket" placeholder="Contoh: Makanan / Dokumen / Baju" [(ngModel)]="packageType"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="⚖️ Estimasi Berat (kg)" type="number" [(ngModel)]="packageWeight"></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button [disabled]="loadingOrder" expand="block" color="danger" shape="round" style="margin-top: 25px; font-weight: 600;" (click)="payWithMidtrans()">
+      <ion-spinner name="crescent" *ngIf="loadingOrder" style="margin-right: 10px;"></ion-spinner>
+      {{ loadingOrder ? 'MEMPROSES...' : 'PESAN & KIRIM BARANG (RP 35.000)' }}
+    </ion-button>
+  </div>
+</ion-content>

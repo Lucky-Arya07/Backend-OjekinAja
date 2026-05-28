@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>OjekinAja</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">OjekinAja</ion-title>
+    </ion-toolbar>
+  </ion-header>
+</ion-content>
+
+<ion-content class="ion-padding">
+
+  <h2>Selamat Datang di Aplikasi OjekinAja untuk login silahkan tekan next</h2>
+
+</ion-content>
+
+
+
+
+
+<ion-footer class="ion-no-border">
+  <ion-toolbar style="--background: transparent;">
+    <div style="display: flex; justify-content: flex-end; width: 100%; padding: 0 16px 16px 0;">
+      
+      <ion-button (click)="goLogin()" shape="round">
+       <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+        Next
+      </ion-button>
+
+    </div>
+  </ion-toolbar>
+</ion-footer>
